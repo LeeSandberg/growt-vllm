@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "growt-vllm"
+version = "0.2.0"
+description = "Growt structural audit plugin for vLLM inference monitoring"
+readme = "README.md"
+license = {text = "MPL-2.0"}
+requires-python = ">=3.10"
+dependencies = ["growt-client>=0.2.0", "numpy>=1.24"]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.6.0"]
+dev = ["pytest"]
+
+# vLLM plugin entry points — auto-discovered by vLLM
+[project.entry-points."vllm.general_plugins"]
+growt = "growt_vllm:register"
+
+[project.entry-points."vllm.stat_logger_plugins"]
+growt = "growt_vllm.stat_logger:GrowtStatLoggerFactory"
+
+[tool.setuptools.packages.find]
+include = ["growt_vllm*"]
